@@ -1,0 +1,81 @@
+/*
+Name: 
+3.3: Plan-to-Code Workshop
+Date: 
+Block: 
+*/
+
+//import Scanner
+import java.util.Scanner;
+
+public class MyProgram
+{
+    public static void main(String[] args)
+    {
+        // Create Scanner
+        Scanner input = new Scanner(System.in);
+        
+        // Step 1: Display program title and instructions to user
+        System.out.println("========== GPA Calculator ==========");
+        System.out.println("Enter your course grades and credit hours to calculate your semester GPA");
+        
+        // Step 2: Ask user how many courses they want to calculate
+        System.out.println("How many courses do you want to include? ");
+        int numCourses = input.nextInt();
+        input.nextLine(); // consums newline
+        
+        // Step 3: Initialize variables for total grade points and total credit hours
+        double totalGradePoints = 0;
+        int totalCreditHours = 0;
+        
+        // Step 4: FOR each course: ask for letter grade and credit hours
+        for(int i = 0; i <= numCourses; i=i+1)
+        {
+            System.out.println("\nCourse " + i + ": ");
+            
+            //Get letter grade
+            System.out.println("Enter letter grade (A, B, C, D, F): ");
+            String letterGrade = input.nextLine().toUpperCase();
+            
+            //Get credit hours
+            System.out.println("Enter credit hours: ");
+            int creditHours = input.nextInt();
+            input.nextLine(); // consume newline
+            
+            // Step 5: Convert letter grade to numerical points (A=4, B=3, C=2, D=1, F=0)
+            double gradePoints = 0;
+            if(letterGrade.equals("A"))
+            {
+                gradePoints = 4.0;
+            } else if(letterGrade.equals("B"))
+            {
+                gradePoints = 3.0;
+            } else if(letterGrade.equals("C"))
+            {
+                gradePoints = 2.0;
+            }else if(letterGrade.equals("D"))
+            {
+                gradePoints = 1.0;
+            }else if(letterGrade.equals("F"))
+            {
+                gradePoints = 0.0;
+            }
+            
+            // Step 6: Calculate grade points = numerical grade * credit hours
+            double courseGradePoints = gradePoints * creditHours;
+        
+            // Step 7: Add grade points to total and add credit hours to total
+            totalGradePoints += coureseGradePoints;
+            totalCreditHours += creditHours;
+        }
+        
+        // Step 8: Calculate GPA = total grade points / total credit hours
+        double gpa = totalGradePoints / totalCreditHours;
+        
+        // Step 9: Display final GPA with appropriate formatting END program
+        System.out.println("\n========== RESULTS ==========");
+        System.out.println("Total Credit Hours: " + totalCreditHours);
+        System.out.println("Total Grade Points: " + totalGradePoints);
+        System.out.println("Your Semester GPA: " + gpa);
+    }
+}
